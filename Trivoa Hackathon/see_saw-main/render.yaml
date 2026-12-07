@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: seesaw-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r sentinel-backend/requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: SENTINEL_ADMIN_USER
+        value: admin
+      - key: SENTINEL_ADMIN_PASSWORD
+        sync: false
+      - key: SENTINEL_AUTH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADAPTION_API_KEY
+        sync: false
+      - key: LLM_PRIMARY_MODEL
+        value: glm-5.2
+      - key: LLM_FALLBACK_MODEL
+        value: deepseek-v4-flash
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_ACCESS_TOKEN
+        sync: false
+      - key: TARGET_URL
+        sync: false
+      - key: VERCEL_URL
+        sync: false
+      - key: RENDER_API_KEY
+        sync: false
+      - key: RENDER_SERVICE_ID
+        sync: false
+      - key: VERCEL_TOKEN
+        sync: false
+      - key: VERCEL_PROJECT_ID
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPO
+        sync: false
+      - key: GITHUB_BASE_BRANCH
+        value: main
+      - key: RECOVERY_TOKEN
+        sync: false
